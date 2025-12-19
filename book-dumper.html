@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Dumper - Capital Dumper Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header Navigation -->
+    <header id="header" class="fixed top-0 w-full bg-white shadow-md z-50 transition-all duration-300">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-truck text-3xl text-blue-600"></i>
+                    <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                        Capital Dumper Hub
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 transition">Services</a>
+                    <a href="book-dumper.html" class="text-blue-600 font-semibold hover:text-blue-800 transition">Book a Dumper</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-blue-600 transition">Pricing</a>
+                    <a href="become-partner.html" class="text-gray-700 hover:text-blue-600 transition">Become a Partner</a>
+                    <a href="about-us.html" class="text-gray-700 hover:text-blue-600 transition">About Us</a>
+                    <a href="contact-us.html" class="text-gray-700 hover:text-blue-600 transition">Contact Us</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="book-dumper.html" class="px-4 py-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg transition transform hover:scale-105">
+                        Book Now
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600">Services</a>
+                    <a href="book-dumper.html" class="text-blue-600 font-semibold">Book a Dumper</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-blue-600">Pricing</a>
+                    <a href="become-partner.html" class="text-gray-700 hover:text-blue-600">Become a Partner</a>
+                    <a href="about-us.html" class="text-gray-700 hover:text-blue-600">About Us</a>
+                    <a href="contact-us.html" class="text-gray-700 hover:text-blue-600">Contact Us</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-12 bg-gradient-to-r from-blue-900 to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Book Your Dumper</h1>
+            <p class="text-xl text-blue-100">Fill in the details below and get instant confirmation</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Booking Form -->
+                <div class="bg-white rounded-xl shadow-2xl p-8 slide-up">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Booking Details</h2>
+                    <form id="bookingForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Mobile Number *</label>
+                            <div class="flex space-x-2">
+                                <input type="tel" id="phoneNumber" required maxlength="10" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="9876543210">
+                                <button type="button" id="sendOtpBtn" class="px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                    Send OTP
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">OTP Verification *</label>
+                            <input type="text" required maxlength="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter 6-digit OTP">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Pickup Address *</label>
+                            <textarea rows="3" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter complete pickup address"></textarea>
+                            <p class="text-xs text-gray-500 mt-1">You can also select on map</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Drop Address *</label>
+                            <textarea rows="3" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter complete drop address"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Material Type *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Select Material</option>
+                                    <option>Soil</option>
+                                    <option>Malba</option>
+                                    <option>Sand</option>
+                                    <option>Bricks</option>
+                                    <option>Waste</option>
+                                    <option>Construction Material</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Dumper Size *</label>
+                                <select id="dumperType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Select Dumper</option>
+                                    <option value="10-tyre">10 Tyre</option>
+                                    <option value="12-tyre">12 Tyre</option>
+                                    <option value="14-tyre">14 Tyre</option>
+                                    <option value="hyva">Hyva</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Number of Trips *</label>
+                                <input type="number" id="trips" min="1" value="1" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Distance (km)</label>
+                                <input type="number" id="distance" min="0" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Approx. distance">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Preferred Date & Time *</label>
+                            <input type="datetime-local" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Upload Site Image (Optional)</label>
+                            <input type="file" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <p class="text-xs text-gray-500 mt-1">Help us understand your requirements better</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Additional Notes</label>
+                            <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Any special instructions or requirements"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-green-500 to-green-700 text-white rounded-lg font-bold text-lg hover:shadow-xl transition transform hover:scale-105">
+                            <i class="fas fa-check-circle mr-2"></i>Confirm Booking
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Price Estimate & Benefits -->
+                <div class="space-y-6">
+                    <!-- Price Calculator -->
+                    <div class="bg-white rounded-xl shadow-2xl p-8 slide-up">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">Price Estimate</h2>
+                        <div class="mb-6">
+                            <button id="calculatePrice" class="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-lg font-semibold hover:shadow-xl transition">
+                                <i class="fas fa-calculator mr-2"></i>Calculate Estimated Price
+                            </button>
+                        </div>
+                        <div id="priceDisplay" class="text-center text-gray-500">
+                            <p>Fill in the form and click calculate to get an estimated price</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div class="bg-white rounded-xl shadow-2xl p-8 slide-up">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">Why Book With Us?</h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Instant Confirmation</h3>
+                                    <p class="text-sm text-gray-600">Get immediate booking confirmation via SMS & WhatsApp</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Verified Drivers</h3>
+                                    <p class="text-sm text-gray-600">All drivers are verified and experienced</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">Transparent Pricing</h3>
+                                    <p class="text-sm text-gray-600">No hidden charges, clear upfront pricing</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">24/7 Support</h3>
+                                    <p class="text-sm text-gray-600">Round-the-clock customer support</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">On-Time Service</h3>
+                                    <p class="text-sm text-gray-600">Guaranteed timely arrival and service</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Support -->
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl shadow-2xl p-8 text-white slide-up">
+                        <h2 class="text-2xl font-bold mb-4">Need Help?</h2>
+                        <p class="mb-6">Our team is here to assist you with your booking</p>
+                        <div class="space-y-3">
+                            <a href="tel:+919876543210" class="flex items-center space-x-3 hover:text-yellow-300 transition">
+                                <i class="fas fa-phone text-xl"></i>
+                                <span>+91 98765 43210</span>
+                            </a>
+                            <a href="https://wa.me/919876543210" target="_blank" class="flex items-center space-x-3 hover:text-yellow-300 transition">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span>WhatsApp Support</span>
+                            </a>
+                            <a href="mailto:info@capitaldumperhub.com" class="flex items-center space-x-3 hover:text-yellow-300 transition">
+                                <i class="fas fa-envelope text-xl"></i>
+                                <span>info@capitaldumperhub.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+                    <p class="text-xl text-gray-600">Get your dumper in 4 simple steps</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-8 step-item">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-gradient-to-br from-blue-500 to-blue-700 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold">1</div>
+                            <h3 class="text-2xl font-bold text-gray-800">Choose Service</h3>
+                        </div>
+                        <p class="text-gray-600">Select the type of service you need - construction material transport, debris removal, or soil/sand transport.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 step-item">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-gradient-to-br from-green-500 to-green-700 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold">2</div>
+                            <h3 class="text-2xl font-bold text-gray-800">Enter Details</h3>
+                        </div>
+                        <p class="text-gray-600">Fill in your pickup location, drop location, material type, dumper size, and preferred date & time.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 step-item">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-gradient-to-br from-yellow-500 to-orange-500 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold">3</div>
+                            <h3 class="text-2xl font-bold text-gray-800">Get Dumper</h3>
+                        </div>
+                        <p class="text-gray-600">Receive instant confirmation via SMS & WhatsApp. Our verified dumper will arrive at your location on time.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 step-item">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-gradient-to-br from-purple-500 to-purple-700 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold">4</div>
+                            <h3 class="text-2xl font-bold text-gray-800">Job Completed</h3>
+                        </div>
+                        <p class="text-gray-600">Complete the work, make payment, and rate your experience. We ensure quality service every time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-truck text-2xl text-yellow-400"></i>
+                        <h3 class="text-xl font-bold">Capital Dumper Hub</h3>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner for reliable dumper services across Delhi NCR.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                        <li><a href="book-dumper.html" class="hover:text-white transition">Book a Dumper</a></li>
+                        <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">For Owners</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="become-partner.html" class="hover:text-white transition">Become a Partner</a></li>
+                        <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fab fa-whatsapp mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@capitaldumperhub.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Himachal Pradesh, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Capital Dumper Hub. All rights reserved.</p>
+                <p class="mt-2">Designed and Developed by <span class="text-yellow-400 font-semibold">Anra Solutions Pvt. Ltd.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/919876543210?text=Hello%2C%20I%20need%20a%20dumper%20service" target="_blank" class="floating-btn whatsapp" title="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919876543210" class="floating-btn call" title="Call Us">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
